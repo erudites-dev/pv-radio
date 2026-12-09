@@ -14,7 +14,7 @@ object BuildConfig {
     val PLASMOVOICE_VERSION: String = "2.2.0"
 
     // https://semver.org/
-    var MOD_VERSION: String = "0.2.0"
+    var MOD_VERSION: String = "0.3.0"
 
     val MOD_ID: String = "pvradio"
     val MOD_NAME: String = "Plasmo Voice Radio"
