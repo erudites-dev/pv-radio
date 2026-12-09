@@ -66,7 +66,7 @@ public final class RadioAddScreen extends RadioScreen {
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         Component header = this.radio()
             .map(radio -> Component.translatable("screen.pvradio.radio.add.title", radio.name()))
             .orElseGet(() -> Component.translatable("screen.pvradio.radio.title"));
@@ -85,7 +85,7 @@ public final class RadioAddScreen extends RadioScreen {
             int y = this.textY(this.listTop + (index - this.scroll()) * ROW_PITCH);
             graphics.text(this.font, label, this.left, y, candidate.voiceConnected() ? LABEL_COLOR : MUTED_COLOR);
         }
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override

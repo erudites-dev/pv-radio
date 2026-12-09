@@ -66,7 +66,7 @@ public final class RadioListScreen extends RadioScreen {
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         graphics.centeredText(this.font, this.title, this.width / 2, MARGIN, TITLE_COLOR);
         List<RadioStatePayload.RadioView> radios = this.radios();
         if (radios.isEmpty()) {
@@ -82,7 +82,7 @@ public final class RadioListScreen extends RadioScreen {
             Component label = Component.translatable("screen.pvradio.radio.entry", radio.name(), online, radio.members().size());
             graphics.text(this.font, label, this.left, this.textY(y), this.joined(radio) ? LABEL_COLOR : MUTED_COLOR);
         }
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override

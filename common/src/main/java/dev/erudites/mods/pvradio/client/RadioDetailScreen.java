@@ -104,7 +104,7 @@ public final class RadioDetailScreen extends RadioScreen {
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         Optional<RadioStatePayload.RadioView> found = this.radio();
         if (found.isPresent()) {
             RadioStatePayload.RadioView radio = found.get();
@@ -117,7 +117,7 @@ public final class RadioDetailScreen extends RadioScreen {
                 graphics.text(this.font, this.memberLabel(radio, member), this.left, y, member.online() ? LABEL_COLOR : MUTED_COLOR);
             }
         }
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override

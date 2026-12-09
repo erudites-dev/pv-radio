@@ -9,7 +9,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,13 +36,13 @@ abstract class RadioScreen extends TranslucentScreen {
 
     @Override
     public void refresh() {
-        this.scroll = Mth.clamp(this.scroll, 0, this.maxScroll());
+        this.scroll = Math.clamp(this.scroll, 0, this.maxScroll());
         super.refresh();
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         for (IconOverlay icon : this.icons) {
             RadioIcons.draw(graphics, icon.icon(), icon.x(), icon.y(), ICON_SIZE);
         }
@@ -54,7 +53,7 @@ abstract class RadioScreen extends TranslucentScreen {
         if (scrollY == 0.0 || this.maxScroll() == 0) {
             return super.mouseScrolled(x, y, scrollX, scrollY);
         }
-        this.scroll = Mth.clamp(this.scroll - (int) Math.signum(scrollY), 0, this.maxScroll());
+        this.scroll = Math.clamp(this.scroll - (int) Math.signum(scrollY), 0, this.maxScroll());
         this.rebuildWidgets();
         return true;
     }

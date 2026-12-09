@@ -5,7 +5,6 @@ import com.mojang.blaze3d.platform.Window;
 import dev.erudites.mods.pvradio.client.config.RadioClientConfig;
 import dev.erudites.mods.pvradio.client.config.RadioClientConfigStore;
 import dev.erudites.mods.pvradio.network.RadioStatePayload;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -48,7 +47,7 @@ public final class RadioHud {
         this.y = config.config().hudY();
     }
 
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final DeltaTracker deltaTracker) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         this.bounds = null;
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -84,8 +83,8 @@ public final class RadioHud {
         int contentHeight = PADDING * 2 + height - LINE_GAP;
         int boxWidth = Mth.ceil(contentWidth * SCALE);
         int boxHeight = Mth.ceil(contentHeight * SCALE);
-        int left = Mth.clamp(this.x, 0, Math.max(0, graphics.guiWidth() - boxWidth));
-        int top = Mth.clamp(this.y, 0, Math.max(0, graphics.guiHeight() - boxHeight));
+        int left = Math.clamp(this.x, 0, Math.max(0, graphics.guiWidth() - boxWidth));
+        int top = Math.clamp(this.y, 0, Math.max(0, graphics.guiHeight() - boxHeight));
         this.bounds = new Bounds(left, top, boxWidth, boxHeight);
 
         graphics.pose().pushMatrix();
@@ -153,8 +152,8 @@ public final class RadioHud {
         Window window = Minecraft.getInstance().getWindow();
         int maxX = Math.max(0, window.getGuiScaledWidth() - current.width());
         int maxY = Math.max(0, window.getGuiScaledHeight() - current.height());
-        this.x = Mth.clamp((int) Math.round(event.x() - current.offsetX()), 0, maxX);
-        this.y = Mth.clamp((int) Math.round(event.y() - current.offsetY()), 0, maxY);
+        this.x = Math.clamp((int) Math.round(event.x() - current.offsetX()), 0, maxX);
+        this.y = Math.clamp((int) Math.round(event.y() - current.offsetY()), 0, maxY);
         return true;
     }
 

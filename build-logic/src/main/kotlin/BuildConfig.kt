@@ -3,15 +3,15 @@ import org.gradle.api.Project
 object BuildConfig {
     val JAVA_VERSION: Int = 25
 
-    val MINECRAFT_VERSION_RANGE: String = ">=26.2" // range: ">=26.1 <27.1"
+    val MINECRAFT_VERSION_RANGE: String = ">=26.4" // range: ">=26.1 <27.1"
     val MINECRAFT_PUBLISH_END_OVERRIDE: String? = null
-    val MINECRAFT_VERSION: String = "26.3"
-    val NEOFORGE_VERSION: String = "26.3.0.115"
+    val MINECRAFT_VERSION: String = "26.4"
+    val NEOFORGE_VERSION: String = "26.4.0.0-beta"
     val FABRIC_LOADER_VERSION: String = "0.19.5"
-    val FABRIC_API_VERSION: String = "0.166.2+26.3"
-    val PAPER_VERSION: String = "26.3.build.+"
+    val FABRIC_API_VERSION: String = "0.169.2+26.4"
+    val PAPER_VERSION: String = "26.4.build.50-alpha"
 
-    val PLASMOVOICE_VERSION: String = "2.1.17"
+    val PLASMOVOICE_VERSION: String = "2.2.0"
 
     // https://semver.org/
     var MOD_VERSION: String = "0.2.0"

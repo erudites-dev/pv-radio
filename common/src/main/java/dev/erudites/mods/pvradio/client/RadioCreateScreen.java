@@ -49,9 +49,9 @@ public final class RadioCreateScreen extends TranslucentScreen {
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         graphics.centeredText(this.font, this.title, this.width / 2, this.top, TITLE_COLOR);
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override
